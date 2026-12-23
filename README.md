@@ -10,25 +10,24 @@ index.html                 Accueil
 telecharger/index.html     Télécharger (version, taille, SHA-256 lus dans version.json)
 tarifs/index.html          Tarifs et achat (?code=… pré-remplit le code du PC)
 contact/index.html         WhatsApp et e-mail
-confidentialite/           Politique de confidentialité   ← projet à faire relire
-conditions/                CGV / CGU                       ← projet à faire relire
-mentions-legales/          Éditeur, hébergeur, marques     ← projet à faire relire
+confidentialite/           Confidentialité (vos données)
+conditions/                Conditions de vente (prix, livraison, remboursement)
 404.html                   Page introuvable
 version.json               Flux de mise à jour lu par l'application ET par la page Télécharger
 assets/css/site.css        Le système de design (encre, papier, une seule ambre par écran)
 assets/js/site.js          Menu, version, liens d'achat — réglages dans CONFIG en haut du fichier
 assets/img/                Logo, captures (données fictives), image de partage (partage.png)
+favicon.ico, assets/img/favicon-16/32.png, apple-touch-icon.png   L'icône de l'application (D blanc sur ambre), images calées sur les pixels
 _headers                   En-têtes Cloudflare (sécurité, cache ; version.json jamais en cache)
 robots.txt, sitemap.xml    Référencement
 ```
 
 ## À compléter avant la mise en ligne
 
-1. `assets/js/site.js` → `CONFIG.whatsapp` : le numéro WhatsApp Business (format 212XXXXXXXXX). Vide, le bouton n'apparaît pas.
-2. Adresse e-mail de contact : `contact@darsio.com` (dans `CONFIG.email` et dans l'application). Elle ne marche que
-   lorsque le domaine darsio.com est acheté et la boîte créée ; d'ici là, mettre une adresse qui existe.
-3. Pages légales : remplir les passages en surbrillance (raison sociale, ICE, adresse, TVA, remboursement, tribunal),
-   faire relire, puis retirer le cadre « Projet à faire relire ».
+1. `assets/js/site.js` → `CONFIG.whatsapp` : 212664249132 (le même numéro que l'application, `ACHAT_WHATSAPP`).
+2. Adresse e-mail : bassiri.bilal@gmail.com pour l'instant (`CONFIG.email` et `ACHAT_EMAIL` dans l'application) ;
+   passer à contact@darsio.com quand le domaine et la boîte existeront.
+3. Conditions de vente et confidentialité : écrites pour un service personnel (pas de statut d'entreprise).
 4. `version.json` à chaque version : `version`, `date`, `installateur`, `taille`, `sha256`, `nouveautes`.
    Empreinte : `certutil -hashfile Darsio-setup-1.2611.exe SHA256` (PowerShell : `Get-FileHash`).
 

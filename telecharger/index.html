@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger Darsio — essai gratuit 30 jours</title>
+<title>Télécharger Darsio — essai gratuit 30 jours</title>
 <meta name="description" content="Téléchargez Darsio pour Windows 10 et 11 : 30 jours d'essai gratuit, toutes les fonctionnalités.">
 <link rel="canonical" href="https://darsio.pages.dev/telecharger/">
 <meta property="og:type" content="website">
@@ -15,10 +15,11 @@
 <meta property="og:image" content="https://darsio.pages.dev/assets/img/partage.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F4">
-<link rel="icon" type="image/svg+xml" href="/assets/img/darsio-14-d-ambre.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/darsio-32.png">
-<link rel="apple-touch-icon" href="/assets/img/darsio-512.png">
-<link rel="preload" href="/assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="16x16 20x20 24x24 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -39,30 +40,56 @@
 <section class="page-tete"><div class="conteneur">
   <span class="etiquette">Télécharger</span>
   <h1>Darsio pour Windows</h1>
-  <p>30 jours d'essai gratuit, toutes les fonctionnalités. Sans carte, sans compte.</p>
+  <p>30 jours d'essai gratuit, toutes les fonctionnalités. Sans carte, sans compte.</p>
 </div></section>
 <section style="padding-top:16px"><div class="conteneur grille-2">
   <div class="carte">
+    <div class="bientot" data-bientot hidden>
+      <b>Disponible très bientôt.</b>
+      <span>Écrivez-moi : je vous envoie le lien dès sa sortie.</span>
+      <a class="btn btn-encre" data-whatsapp="question" href="#" target="_blank" rel="noopener">Me prévenir sur WhatsApp</a>
+    </div>
     <a class="btn btn-principal" data-telecharger href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg> Télécharger Darsio <span data-version></span></a>
     <h2 style="font-size:26px;margin-top:32px">Installer en deux minutes</h2>
     <ol class="etapes" style="margin-top:18px">
-      <li>Ouvrez le fichier téléchargé <b>Darsio-setup.exe</b>.</li>
-      <li>Suivez l'installation : Darsio s'ajoute au menu Démarrer et au bureau.</li>
+      <li>Ouvrez le fichier téléchargé <b>Darsio-Setup</b>. Message de Windows ? <a href="#smartscreen">Voici quoi faire</a>.</li>
+      <li>Suivez l'installation : Darsio s'ajoute au menu Démarrer et au bureau.</li>
       <li>Au premier lancement, importez vos listes Massar ou créez vos classes.</li>
     </ol>
-    <p class="note" style="margin-top:22px">Votre essai de 30 jours commence au premier lancement. Achetez la licence quand vous voulez : vos données sont gardées.</p>
+    <p class="note" style="margin-top:22px">Votre essai de 30 jours commence au premier lancement. Achetez la licence quand vous voulez : vos données sont gardées.</p>
   </div>
   <div class="carte">
     <h3 style="font-size:22px">Version <span data-version>—</span></h3>
     <ul class="liste-sobre" style="margin-top:14px">
       <li><span>Publiée le</span><span data-version-date>—</span></li>
       <li><span>Système</span><span>Windows 10 ou 11, 64 bits</span></li>
-      <li><span>Taille</span><span data-taille>—</span></li>
+      <li data-si-taille hidden><span>Taille</span><span data-taille></span></li>
       <li><span>Internet</span><span>Pas nécessaire</span></li>
     </ul>
     <h4 style="margin-top:22px;font-size:15px">Nouveautés</h4>
     <ul data-nouveautes style="margin-top:8px;padding-left:20px;font-size:15px;color:var(--encre-douce)"></ul>
-    <p style="margin-top:18px;font-size:13px;color:var(--gris)">Empreinte SHA-256 de l'installateur :<br><span class="code" data-sha256>—</span></p>
+    <p data-si-sha hidden style="margin-top:18px;font-size:13px;color:var(--gris)">Empreinte SHA-256 de l'installateur :<br><span class="code" data-sha256></span></p>
+  </div>
+</div></section>
+
+<section class="smartscreen" id="smartscreen"><div class="conteneur">
+  <div class="smartscreen-grille">
+    <div>
+      <span class="etiquette">Premier lancement</span>
+      <h2>« Windows a protégé votre ordinateur » ?</h2>
+      <p>C'est normal pour un logiciel indépendant récent : Windows ne le connaît pas encore. Darsio ne contient ni publicité ni traceur, et n'envoie rien sur internet.</p>
+      <ol class="etapes">
+        <li>Cliquez sur <b>Informations complémentaires</b>.</li>
+        <li>Puis sur <b>Exécuter quand même</b>.</li>
+      </ol>
+      <p class="smartscreen-note">Ce message n'apparaît qu'une fois.</p>
+    </div>
+    <div class="fenetre-windows" role="img" aria-label="Illustration : la fenêtre de Windows, avec le lien Informations complémentaires puis le bouton Exécuter quand même">
+      <div class="fw-tete">Windows a protégé votre ordinateur</div>
+      <p class="fw-texte">Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p>
+      <span class="fw-lien"><i>1</i>Informations complémentaires</span>
+      <div class="fw-boutons"><span class="fw-bouton fw-actif"><i>2</i>Exécuter quand même</span><span class="fw-bouton">Ne pas exécuter</span></div>
+    </div>
   </div>
 </div></section>
 
@@ -71,12 +98,12 @@
   <div class="conteneur">
     <div>
       <img src="/assets/img/darsio-12-horizontal-d.svg" alt="Darsio" width="108" height="26">
-      <p style="margin-top:12px;max-width:34ch">Le logiciel du professeur : classes, appel, notes, bulletins et cahier de textes. Sur votre PC.</p>
+      <p style="margin-top:12px;max-width:34ch">Le logiciel du professeur : classes, appel, notes, bulletins et cahier de textes. Sur votre PC.</p>
     </div>
     <div><h4>Darsio</h4><ul><li><a href="/#fonctionnalites">Fonctionnalités</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/telecharger/">Télécharger</a></li></ul></div>
     <div><h4>Aide</h4><ul><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-    <div><h4>Légal</h4><ul><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/conditions/">Conditions de vente</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul></div>
-    <p class="mention">© 2026 Darsio. Darsio est un logiciel indépendant : il n'est ni édité, ni approuvé par le ministère de l'Éducation nationale. Massar est un service du ministère ; Darsio lit les fichiers que Massar exporte.</p>
+    <div><h4>À savoir</h4><ul><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/conditions/">Conditions de vente</a></li></ul></div>
+    <p class="mention">© 2026 Darsio · Logiciel indépendant, sans lien avec le ministère de l'Éducation nationale.</p>
   </div>
 </footer>
 </body>
