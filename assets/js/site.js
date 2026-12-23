@@ -4,6 +4,23 @@ const CONFIG = {
     whatsapp: '212664249132',             // numéro international sans « + » ni espaces, ex. '212600000000' (vide : pas de bouton WhatsApp)
     prix: '199 DH',
 };
+// les textes que le script écrit, dans la langue de la page (<html lang="ar"> pour /ar/)
+const AR = document.documentElement.lang === 'ar';
+const T = AR ? {
+    date: 'ar-MA-u-nu-latn',
+    codeValide: 'رمز صحيح ✓',
+    format: 'الصيغة: PC-XXXX-XXXX',
+    achat: (c) => 'السلام عليكم، أرغب في شراء رخصة دارسيو مدى الحياة (199 درهم).' + (c ? ` رمز حاسوبي: ${c}.` : ''),
+    question: 'السلام عليكم، عندي سؤال حول دارسيو.',
+    sujet: 'رخصة دارسيو',
+} : {
+    date: 'fr-FR',
+    codeValide: 'Code valide ✓',
+    format: 'Format : PC-XXXX-XXXX',
+    achat: (c) => `Bonjour, je souhaite acheter la licence à vie Darsio (${CONFIG.prix}).` + (c ? ` Code de mon PC : ${c}.` : ''),
+    question: 'Bonjour, j\'ai une question sur Darsio.',
+    sujet: 'Licence Darsio',
+};
 
 document.addEventListener('DOMContentLoaded', () => {
     // diaporama du héros : fondu toutes les 5,5 s ; pause au survol, au clavier et onglet caché ; immobile si animations réduites
@@ -71,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-version]').forEach(e => (e.textContent = v.version));
         if (v.date) {
             const d = new Date(v.date + 'T12:00:00');
-            document.querySelectorAll('[data-version-date]').forEach(e => (e.textContent = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })));
+            document.querySelectorAll('[data-version-date]').forEach(e => (e.textContent = d.toLocaleDateString(T.date, { day: 'numeric', month: 'long', year: 'numeric' })));
         }
         // installateur pas encore en ligne : pas de lien mort, un encart « bientôt » avec WhatsApp
         document.querySelectorAll('[data-telecharger]').forEach(a => {
@@ -84,7 +101,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('[data-si-sha]').forEach(e => (e.hidden = !v.sha256));
         document.querySelectorAll('[data-si-taille]').forEach(e => (e.hidden = !v.taille));
         const liste = document.querySelector('[data-nouveautes]');
-        if (liste && Array.isArray(v.nouveautes)) liste.innerHTML = v.nouveautes.map(n => `<li>${n.replace(/</g, '&lt;')}</li>`).join('');
+        const nouveautes = (AR && Array.isArray(v.nouveautes_ar) && v.nouveautes_ar.length) ? v.nouveautes_ar : v.nouveautes;
+        if (liste && Array.isArray(nouveautes)) liste.innerHTML = nouveautes.map(n => `<li>${String(n).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</li>`).join('');
     }).catch(() => {});
 
     // achat : WhatsApp (si un numéro est réglé) et e-mail, avec le prix et le code du PC (?code=… depuis l'application)
@@ -107,22 +125,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (valide && brut !== valide) champCode.value = valide;
         etatCode.classList.toggle('ok', !!valide);
         etatCode.classList.toggle('erreur', !!brut && !valide && brut.replace(/[^A-Za-z0-9]/g, '').length >= 10);
-        etatCode.innerHTML = valide ? 'Code valide ✓' : brut ? 'Format : PC-XXXX-XXXX' : aideCode;
+        etatCode.innerHTML = valide ? T.codeValide : brut ? T.format : aideCode;
     };
     if (champCode && code) champCode.value = code.slice(0, 64);
     const message = () => {
         const c = lireCodePc(champCode?.value || code);      // un code faux donnerait une clé qui ne marche pas
-        return `Bonjour, je souhaite acheter la licence à vie Darsio (${CONFIG.prix}).` + (c ? ` Code de mon PC : ${c}.` : '');
+        return T.achat(c);
     };
     const majLiens = () => {
         document.querySelectorAll('[data-whatsapp]').forEach(a => {
             a.hidden = !CONFIG.whatsapp;
             // Contact, « bientôt » : une question ; Tarifs : l'achat, avec le code du PC
-            const texte = a.dataset.whatsapp === 'question' ? 'Bonjour, j\'ai une question sur Darsio.' : message();
+            const texte = a.dataset.whatsapp === 'question' ? T.question : message();
             a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texte)}`;
         });
         document.querySelectorAll('[data-email]').forEach(a => {
-            a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Licence Darsio')}&body=${encodeURIComponent(message())}`;
+            a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T.sujet)}&body=${encodeURIComponent(message())}`;
         });
         document.querySelectorAll('[data-email-texte]').forEach(e => (e.textContent = CONFIG.email));
     };

@@ -13,6 +13,7 @@ contact/index.html         WhatsApp et e-mail
 confidentialite/           Confidentialité (vos données)
 conditions/                Conditions de vente (prix, livraison, remboursement)
 404.html                   Page introuvable
+ar/…                       Les mêmes pages en arabe (de droite à gauche), produites par outils/pages_ar.py du dépôt darsio
 version.json               Flux de mise à jour lu par l'application ET par la page Télécharger
 assets/css/site.css        Le système de design (encre, papier, une seule ambre par écran)
 assets/js/site.js          Menu, version, liens d'achat — réglages dans CONFIG en haut du fichier
@@ -54,6 +55,15 @@ chaque `git push` sur `main` met le site à jour (pas de commande de constructio
 py -3.13 -m http.server 8765 --bind 127.0.0.1
 ```
 puis ouvrir http://127.0.0.1:8765/ (les chemins commencent par « / » : ouvrir les fichiers directement ne suffit pas).
+
+## Deux langues
+
+- Chaque page française a sa jumelle sous `/ar/` (même chemin). Les deux se citent avec `hreflang` ; le lien « العربية » / « Français » de l'en-tête mène à la jumelle.
+- Une seule feuille de style : propriétés logiques (`padding-inline-start`, `inset-inline-start`…), qui s'inversent seules en `dir="rtl"`.
+  Pas de `left`/`right` nouveaux. Numéros, e-mails, codes et libellés de l'application dans une page arabe : `class="ltr"`.
+- Les pages arabes viennent de `outils/pages_ar.py` (dépôt darsio) : modifier le texte là, puis `py -3.13 outils/pages_ar.py D:\darsio-site`.
+- `version.json` → `nouveautes_ar` : la liste des nouveautés en arabe (la page Télécharger arabe la lit ; l'application l'ignore).
+- L'écran de Darsio est en français : le dire tel quel en arabe ; seuls les documents et les messages aux familles sortent en arabe.
 
 ## Règles de communication
 
