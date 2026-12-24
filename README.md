@@ -56,6 +56,17 @@ py -3.13 -m http.server 8765 --bind 127.0.0.1
 ```
 puis ouvrir http://127.0.0.1:8765/ (les chemins commencent par « / » : ouvrir les fichiers directement ne suffit pas).
 
+## Cache : à chaque changement de site.css ou site.js
+
+`/assets/*` est gardé 30 jours par les navigateurs (`_headers`). Les pages appellent donc `site.css?v=…` et
+`site.js?v=…`, avec l'empreinte du fichier. Après toute modification de l'un des deux, avant de pousser :
+
+```
+py -3.13 outils/estampille_site.py D:\darsio-site
+```
+(dépôt darsio ; `pages_ar.py` le fait déjà à la fin). Sans cela, un visiteur reçoit les pages nouvelles avec
+l'ancienne feuille de style : champs sans style, boutons collés.
+
 ## Deux langues
 
 - Chaque page française a sa jumelle sous `/ar/` (même chemin). Les deux se citent avec `hreflang` ; le lien « العربية » / « Français » de l'en-tête mène à la jumelle.
