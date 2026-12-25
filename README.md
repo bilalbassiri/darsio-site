@@ -1,4 +1,4 @@
-# darsio.pages.dev
+# darsio.ma
 
 Site officiel de Darsio — phase 1 : accueil, téléchargement, tarifs, contact, pages légales.
 HTML et CSS simples, sans outil de construction : chaque page se modifie directement.
@@ -25,29 +25,26 @@ robots.txt, sitemap.xml    Référencement
 
 ## À compléter avant la mise en ligne
 
-1. `assets/js/site.js` → `CONFIG.whatsapp` : 212664249132 (le même numéro que l'application, `ACHAT_WHATSAPP`).
-2. Adresse e-mail : bassiri.bilal@gmail.com pour l'instant (`CONFIG.email` et `ACHAT_EMAIL` dans l'application) ;
-   passer à contact@darsio.com quand le domaine et la boîte existeront.
+1. `assets/js/site.js` → `CONFIG.whatsapp` : 212615500196 (le même numéro que l'application, `ACHAT_WHATSAPP`).
+2. Adresse e-mail : contact@darsio.ma (`CONFIG.email`, et `ACHAT_EMAIL` dans l'application). La boîte doit exister :
+   Cloudflare → darsio.ma → Email → Email Routing → règle `contact@` → transfert vers une boîte personnelle.
+   Aucun nom ni adresse personnelle sur le site, dans l'application ou dans les liens de téléchargement.
 3. Conditions de vente et confidentialité : écrites pour un service personnel (pas de statut d'entreprise).
 4. `version.json` à chaque version : `version`, `date`, `installateur`, `taille`, `sha256`, `nouveautes`.
-   Empreinte : `certutil -hashfile Darsio-setup-1.2611.exe SHA256` (PowerShell : `Get-FileHash`).
+   Empreinte : `certutil -hashfile Darsio-Setup-1.0.exe SHA256` (PowerShell : `Get-FileHash`).
 
 ## Mise en ligne (Cloudflare Pages, relié à GitHub)
 
-Le site est en ligne sur **https://darsio.pages.dev**, publié depuis le dépôt `bilalbassiri/darsio-site` :
+Le site est en ligne sur **https://darsio.ma**, publié depuis le dépôt `darsio-site` (GitHub) :
 chaque `git push` sur `main` met le site à jour (pas de commande de construction).
 
-1. L'installateur (≈ 170 Mo) dépasse la limite de 25 Mo par fichier de Pages. L'héberger ailleurs, par exemple :
-   - **GitHub Releases** (gratuit, jusqu'à 2 Go par fichier) : créer une version `v1.2612` dans le dépôt et y joindre
-     `Darsio-Setup-1.2612.exe` ; l'adresse ressemble à
-     `https://github.com/bilalbassiri/darsio-site/releases/download/v1.2612/Darsio-Setup-1.2612.exe` ;
-   - ou un compartiment **Cloudflare R2** public.
-   Puis indiquer cette adresse dans `version.json` → `installateur` (avec `taille` et `sha256`).
-   Tant que `installateur` est vide, le bouton de la page Télécharger renvoie vers la page Contact (pas de lien mort).
-2. Domaine darsio.com (plus tard) : Pages → Custom domains → `darsio.com` ; remplacer alors `https://darsio.pages.dev`
-   par `https://darsio.com` dans les pages, `sitemap.xml`, `robots.txt`, `version.json`, et dans l'application
-   (`backend/mises_a_jour.py`, `backend/licence.py`, `outils/darsio.iss`).
-3. Web Analytics → activer pour darsio.pages.dev (sans cookie : pas de bandeau à afficher).
+1. L'installateur (≈ 170 Mo) dépasse la limite de 25 Mo par fichier de Pages : il est sur **Cloudflare R2**,
+   à l'adresse `https://telecharger.darsio.ma/Darsio-Setup-<version>.exe` (voir « Téléchargement (R2) » plus bas).
+   Tant que `installateur` est vide dans `version.json`, la page Télécharger affiche « bientôt » (pas de lien mort).
+2. Domaine : Pages → Custom domains → `darsio.ma` (et `www.darsio.ma`, redirigé vers `darsio.ma`).
+   1.0 est la première version publiée : elle lit `https://darsio.ma/version.json`. Le projet Pages garde
+   l'adresse `darsio.pages.dev` ; elle n'est plus utilisée par l'application.
+3. Web Analytics → activer pour darsio.ma (sans cookie : pas de bandeau à afficher).
 
 ## Vérifier en local
 
@@ -82,3 +79,35 @@ l'ancienne feuille de style : champs sans style, boutons collés.
 - Dire « compatible avec les exports Massar », jamais « officiel » ou « approuvé ».
 - Captures : uniquement des données fictives (les captures fournies utilisent des noms et des codes Massar inventés,
   codes en Z900000…, professeur « Salma Idrissi »).
+
+## Téléchargement (R2)
+
+Gratuit jusqu'à 10 Go stockés, téléchargements sans frais. L'adresse ne montre que darsio.ma.
+
+### Une fois pour toutes
+
+1. Cloudflare → **R2 Object Storage** → activer R2 (Cloudflare demande une carte bancaire, rien n'est prélevé
+   sous les limites gratuites : 10 Go, 1 million d'envois et 10 millions de lectures par mois).
+2. **Create bucket** → nom `darsio-telecharger`, emplacement automatique.
+3. Le compartiment → **Settings** → **Public access** → **Custom Domains** → **Connect Domain** →
+   `telecharger.darsio.ma` → Cloudflare crée l'enregistrement DNS (quelques minutes). Ne pas activer l'adresse
+   `r2.dev` : elle est lente et limitée.
+4. Sur le PC de construction : `npx wrangler login` (une fenêtre du navigateur demande l'accord du compte
+   Cloudflare). Node.js est nécessaire (`node --version`).
+
+### À chaque version
+
+```
+cd D:\darsio
+py -3.13 outils\construire.py                  :: l'installateur dans dist\
+py -3.13 outils\publier_installateur.py        :: envoi sur R2, vérification en ligne, version.json mis à jour
+```
+
+Le script envoie `Darsio-Setup-<version>.exe`, vérifie qu'il répond en ligne avec la bonne taille, puis écrit
+`installateur`, `taille`, `sha256` (et `version`, `date`) dans `version.json` du site et dans le modèle
+`outils/version.json`. Les `nouveautes` restent à écrire à la main. Ensuite : commit et push du site.
+
+- Chaque version garde son propre fichier : jamais remplacé, donc mis en cache un an sans risque.
+  Supprimer les anciennes versions du compartiment de temps en temps (10 Go gratuits ≈ 55 versions).
+- Fichier envoyé depuis le tableau de bord (Objects → Upload, 300 Mo au plus) : relancer avec `--sans-envoi`.
+- `--essai` montre ce qui serait fait, sans rien envoyer ni écrire.

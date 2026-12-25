@@ -1,10 +1,10 @@
 {
-    "version": "1.2611",
-    "date": "2026-11-11",
-    "lien": "https://darsio.pages.dev/telecharger/",
-    "installateur": "",
-    "taille": "",
-    "sha256": "",
+    "version": "1.0",
+    "date": "2026-12-25",
+    "lien": "https://darsio.ma/telecharger/",
+    "installateur": "https://telecharger.darsio.ma/Darsio-Setup-1.0.exe",
+    "taille": "173 Mo",
+    "sha256": "446fc3272dde0626e1a51a745a8ed7c28c8423a7168641154adb05090dc966cf",
     "nouveautes": [
         "Dossier de fin de semestre : toutes vos classes en un clic, en .zip",
         "Notes de Massar : tous les fichiers NotesCC d'un coup",

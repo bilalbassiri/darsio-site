@@ -1,7 +1,7 @@
-/* darsio.pages.dev : menu sur téléphone, en-tête au défilement, version et liens d'achat (un seul endroit à régler : CONFIG) */
+/* darsio.ma : menu sur téléphone, en-tête au défilement, version et liens d'achat (un seul endroit à régler : CONFIG) */
 const CONFIG = {
-    email: 'bassiri.bilal@gmail.com',
-    whatsapp: '212664249132',             // numéro international sans « + » ni espaces, ex. '212600000000' (vide : pas de bouton WhatsApp)
+    email: 'contact@darsio.ma',
+    whatsapp: '212615500196',             // numéro international sans « + » ni espaces, ex. '212600000000' (vide : pas de bouton WhatsApp)
     prix: '199 DH',
 };
 // les textes que le script écrit, dans la langue de la page (<html lang="ar"> pour /ar/)
