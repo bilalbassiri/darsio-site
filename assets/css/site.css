@@ -187,6 +187,13 @@ h2 { margin-top: 10px; font-size: clamp(30px, 4vw, 44px); }
 .smartscreen p { margin-top: 14px; color: var(--encre-douce); }
 .smartscreen .etapes { margin-top: 22px; }
 .smartscreen-note { font-size: 14px; color: var(--gris) !important; }
+/* Avast ou AVG : une ligne sur toute la largeur, sous les étapes et l'illustration (aussi sur téléphone) */
+.antivirus { grid-column: 1 / -1; padding-top: 32px; border-top: 1px solid var(--filet); }
+.antivirus > * { max-width: 640px; }
+.smartscreen-grille:has(.antivirus) { row-gap: 40px; }
+.antivirus h3 { font-size: 18px; }
+.antivirus p { margin-top: 8px; }
+.smartscreen .antivirus .etapes { margin-top: 16px; }
 .fenetre-windows { padding: 26px 26px 22px; border-radius: 10px; background: var(--encre); color: #E7E5E4; box-shadow: var(--ombre);
                    display: grid; gap: 14px; font-size: 14px; }
 .fw-tete { font-size: 20px; font-weight: 600; color: #FAF8F4; line-height: 1.3; }

@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=aefb8a4288">
+<link rel="stylesheet" href="/assets/css/site.css?v=dbf491a8ec">
 <script src="/assets/js/site.js?v=a36719dcd3" defer></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
     <a class="btn btn-principal" data-telecharger href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg> حمّل دارسيو <span data-version></span></a>
     <h2 class="installer-titre">التثبيت في دقيقتين</h2>
     <ol class="etapes">
-      <li>افتح الملف المحمَّل <b class="ltr">Darsio-Setup</b>. ظهرت رسالة من ويندوز؟ <a href="#smartscreen">إليك ما تفعله</a>.</li>
+      <li>افتح الملف المحمَّل <b class="ltr">Darsio-Setup</b>. ظهرت رسالة من ويندوز أو من برنامج الحماية؟ <a href="#smartscreen">إليك ما تفعله</a>.</li>
       <li>تابع التثبيت: يُضاف دارسيو إلى قائمة ابدأ وإلى سطح المكتب.</li>
       <li>عند أول تشغيل، استورد لوائح مسار أو أنشئ أقسامك.</li>
     </ol>
@@ -94,6 +94,14 @@
       <p class="fw-texte">Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p>
       <span class="fw-lien"><i>1</i>Informations complémentaires</span>
       <div class="fw-boutons"><span class="fw-bouton fw-actif"><i>2</i>Exécuter quand même</span><span class="fw-bouton">Ne pas exécuter</span></div>
+    </div>
+    <div class="antivirus" id="antivirus">
+      <h3>هل يمنع <span class="ltr">Avast</span> أو <span class="ltr">AVG</span> التثبيت؟</h3>
+      <p>«رفض الوصول»: برنامج الحماية لا يعرف دارسيو بعد.</p>
+      <ol class="etapes">
+        <li>في برنامج الحماية: <b>القائمة › الإعدادات › عام › الاستثناءات</b>.</li>
+        <li>أضف الملف <b class="ltr">Darsio-Setup</b>، ثم أعد تشغيله.</li>
+      </ol>
     </div>
   </div>
 </div></section>

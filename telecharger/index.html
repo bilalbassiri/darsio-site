@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=aefb8a4288">
+<link rel="stylesheet" href="/assets/css/site.css?v=dbf491a8ec">
 <script src="/assets/js/site.js?v=a36719dcd3" defer></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
     <a class="btn btn-principal" data-telecharger href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg> Télécharger Darsio <span data-version></span></a>
     <h2 class="installer-titre">Installer en deux minutes</h2>
     <ol class="etapes">
-      <li>Ouvrez le fichier téléchargé <b>Darsio-Setup</b>. Message de Windows ? <a href="#smartscreen">Voici quoi faire</a>.</li>
+      <li>Ouvrez le fichier téléchargé <b>Darsio-Setup</b>. Message de Windows ou de l'antivirus ? <a href="#smartscreen">Voici quoi faire</a>.</li>
       <li>Suivez l'installation : Darsio s'ajoute au menu Démarrer et au bureau.</li>
       <li>Au premier lancement, importez vos listes Massar ou créez vos classes.</li>
     </ol>
@@ -93,6 +93,14 @@
       <p class="fw-texte">Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p>
       <span class="fw-lien"><i>1</i>Informations complémentaires</span>
       <div class="fw-boutons"><span class="fw-bouton fw-actif"><i>2</i>Exécuter quand même</span><span class="fw-bouton">Ne pas exécuter</span></div>
+    </div>
+    <div class="antivirus" id="antivirus">
+      <h3>Avast ou AVG bloque l'installation ?</h3>
+      <p>« Accès refusé » : l'antivirus ne connaît pas encore Darsio.</p>
+      <ol class="etapes">
+        <li>Dans l'antivirus : <b>Menu › Paramètres › Général › Exceptions</b>.</li>
+        <li>Ajoutez le fichier <b>Darsio-Setup</b>, puis relancez-le.</li>
+      </ol>
     </div>
   </div>
 </div></section>
